@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektromedis Academy</title>
+
+<style>
+:root {
+  --navy: #10243e;
+  --blue: #173f6b;
+  --teal: #13b8a6;
+  --light: #f4f8fc;
+  --white: #ffffff;
+  --text: #24354b;
+  --muted: #728198;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--text);
+}
+
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,.04);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  background: var(--teal);
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.logo h2 {
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.logo p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--teal);
+}
+
+.btn {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: white;
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--navy);
+  border: 1px solid #dce5ef;
+}
+
+.hero {
+  padding: 75px 7%;
+  background: linear-gradient(120deg, #10243e, #174c73);
+  color: white;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(19,184,166,.2);
+  color: #7ef1df;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 45px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #5ce0cb;
+}
+
+.hero p {
+  color: #d5e3f0;
+  line-height: 1.8;
+  max-width: 550px;
+  margin-bottom: 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-card {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 24px;
+  padding: 30px;
+  text-align: center;
+}
+
+.medical-icon {
+  font-size: 90px;
+  margin-bottom: 15px;
+}
+
+.hero-card h3 {
+  margin-bottom: 10px;
+}
+
+.hero-card p {
+  margin: auto;
+}
+
+.stats {
+  padding: 35px 7%;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+.stat {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.03);
+}
+
+.stat h2 {
+  color: var(--teal);
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+section {
+  padding: 55px 7%;
+}
+
+.section-title {
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  color: var(--navy);
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  border: 1px solid #e8eef5;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(16,36,62,.08);
+}
+
+.card-icon {
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.material-section {
+  background: white;
+}
+
+.material {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid #e8eef5;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.material-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.file-icon {
+  font-size: 28px;
+}
+
+.material h4 {
+  margin-bottom: 5px;
+  color: var(--navy);
+}
+
+.material small {
+  color: var(--muted);
+}
+
+.question-box {
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  border: 1px solid #e8eef5;
+}
+
+.question {
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.option {
+  display: block;
+  padding: 15px;
+  border: 1px solid #e1e8f0;
+  border-radius: 12px;
+  margin: 10px 0;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.option:hover {
+  border-color: var(--teal);
+  background: #f0fffc;
+}
+
+.option input {
+  margin-right: 10px;
+}
+
+.result {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 12px;
+  display: none;
+  line-height: 1.7;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 35px 7%;
+  text-align: center;
+}
+
+footer p {
+  color: #b7c9dc;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+  color: var(--navy);
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 15px;
+  border: 1px solid #dce5ef;
+  border-radius: 10px;
+}
+
+.modal-content button {
+  width: 100%;
+}
+
+.close {
+  text-align: right;
+  cursor: pointer;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+@media(max-width:850px) {
+  nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 55px 6%;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+    padding: 25px 6%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 45px 6%;
+  }
+}
+
+@media(max-width:480px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat {
+    padding: 18px;
+  }
+
+  .material {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚕</div>
+    <div>
+      <h2>ELEKTROMEDIS ACADEMY</h2>
+      <p>Learn • Practice • Pass</p>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#home">Beranda</a>
+    <a href="#program">Program</a>
+    <a href="#materi">Materi</a>
+    <a href="#banksoal">Bank Soal</a>
+  </nav>
+
+  <button class="btn btn-primary" onclick="openLogin()">Login Peserta</button>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+  <div>
+    <span class="hero-badge">PLATFORM BELAJAR ELEKTROMEDIS</span>
+
+    <h1>Persiapkan Dirimu.<br>
+    <span>Raih Karier Impian.</span></h1>
+
+    <p>
+      Platform pembelajaran khusus elektromedis untuk persiapan
+      SKB CPNS, PPPK, ujian kompetensi, dan pengembangan
+      pengetahuan alat kesehatan.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#program" class="btn btn-primary">Mulai Belajar</a>
+      <a href="#materi" class="btn btn-secondary">Lihat Materi</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="medical-icon">🩺</div>
+    <h3>Biomedical Engineering Learning</h3>
+    <p>
+      Belajar teori, memahami alat kesehatan,
+      berlatih soal, dan meningkatkan kemampuan.
+    </p>
+  </div>
+
+</div>
+
+<!-- STATISTIK -->
+
+<div class="stats">
+  <div class="stat">
+    <h2>📚</h2>
+    <p>Materi Pembelajaran</p>
+  </div>
+
+  <div class="stat">
+    <h2>📝</h2>
+    <p>Bank Soal Elektromedis</p>
+  </div>
+
+  <div class="stat">
+    <h2>🎯</h2>
+    <p>Try Out SKB</p>
+  </div>
+
+  <div class="stat">
+    <h2>🏆</h2>
+    <p>Persiapan Karier</p>
+  </div>
+</div>
+
+<!-- PROGRAM -->
+
+<section id="program">
+
+  <div class="section-title">
+    <h2>Program Pembelajaran</h2>
+    <p>Pilih program yang sesuai dengan tujuan belajarmu.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h3>SKB CPNS Elektromedis</h3>
+      <p>
+        Persiapan seleksi kompetensi bidang dengan
+        materi dan latihan soal terstruktur.
+      </p>
+      <a href="#banksoal" class="btn btn-primary">Mulai</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h3>Materi Elektromedis</h3>
+      <p>
+        Belajar alat kesehatan, elektronika,
+        pemeliharaan, pengujian, dan keselamatan.
+      </p>
+      <a href="#materi" class="btn btn-primary">Pelajari</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⏱️</div>
+      <h3>Try Out</h3>
+      <p>
+        Uji kemampuan melalui simulasi soal
+        dan evaluasi hasil belajar.
+      </p>
+      <a href="#banksoal" class="btn btn-primary">Latihan</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- MATERI -->
+
+<section class="material-section" id="materi">
+
+  <div class="section-title">
+    <h2>Materi Pembelajaran</h2>
+    <p>Materi pembelajaran terintegrasi dengan Google Drive.</p>
+  </div>
+
+  <div class="material">
+    <div class="material-left">
+      <div class="file-icon">📁</div>
+      <div>
+        <h4>Materi Elektromedis Academy</h4>
+        <small>Folder pembelajaran Google Drive</small>
+      </div>
+    </div>
+
+    <a
+      href="https://drive.google.com/drive/folders/17yHpb4AM6BNdG0AGet9PKX_Qj13NkO1J?usp=drive_link"
+      target="_blank"
+      class="btn btn-primary">
+      Buka Google Drive
+    </a>
+  </div>
+
+  <div class="material">
+    <div class="material-left">
+      <div class="file-icon">📘</div>
+      <div>
+        <h4>Materi Dasar Elektromedis</h4>
+        <small>Elektronika, listrik, dan instrumentasi</small>
+      </div>
+    </div>
+
+    <a
+      href="https://drive.google.com/drive/folders/17yHpb4AM6BNdG0AGet9PKX_Qj13NkO1J?usp=drive_link"
+      target="_blank"
+      class="btn btn-secondary">
+      Lihat Materi
+    </a>
+  </div>
+
+  <div class="material">
+    <div class="material-left">
+      <div class="file-icon">🩺</div>
+      <div>
+        <h4>Alat Kesehatan</h4>
+        <small>Diagnostik, terapi, dan life support</small>
+      </div>
+    </div>
+
+    <a
+      href="https://drive.google.com/drive/folders/17yHpb4AM6BNdG0AGet9PKX_Qj13NkO1J?usp=drive_link"
+      target="_blank"
+      class="btn btn-secondary">
+      Lihat Materi
+    </a>
+  </div>
+
+</section>
+
+<!-- BANK SOAL -->
+
+<section id="banksoal">
+
+  <div class="section-title">
+    <h2>Latihan Soal</h2>
+    <p>Contoh soal interaktif Elektromedis.</p>
+  </div>
+
+  <div class="question-box">
+
+    <div class="question">
+      1. Alat yang digunakan untuk memantau aktivitas listrik
+      jantung melalui elektrokardiogram adalah?
+    </div>
+
+    <label class="option">
+      <input type="radio" name="answer" value="A">
+      A. Electroencephalograph
+    </label>
+
+    <label class="option">
+      <input type="radio" name="answer" value="B">
+      B. Electrocardiograph
+    </label>
+
+    <label class="option">
+      <input type="radio" name="answer" value="C">
+      C. Defibrillator
+    </label>
+
+    <label class="option">
+      <input type="radio" name="answer" value="D">
+      D. Pulse Oximeter
+    </label>
+
+    <button class="btn btn-primary" onclick="checkAnswer()">
+      Periksa Jawaban
+    </button>
+
+    <div class="result" id="result"></div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <h3>ELEKTROMEDIS ACADEMY</h3>
+  <p>Platform belajar dan persiapan tenaga elektromedis.</p>
+  <p>© 2026 Elektromedis Academy</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+
+  <div class="modal-content">
+
+    <div class="close" onclick="closeLogin()">✕</div>
+
+    <h2>Login Peserta</h2>
+
+    <p style="margin-bottom:20px;color:#728198">
+      Silakan masuk ke akun pembelajaranmu.
+    </p>
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Email peserta">
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Password">
+
+    <button class="btn btn-primary" onclick="loginDemo()">
+      Masuk
+    </button>
+
+    <p id="loginMessage"
+       style="margin-top:15px;font-size:13px;color:#728198">
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+
+function openLogin() {
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+  document.getElementById("loginModal").style.display = "none";
+}
+
+function loginDemo() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    document.getElementById("loginMessage").innerText =
+      "Email dan password harus diisi.";
+    return;
+  }
+
+  document.getElementById("loginMessage").innerText =
+    "Login demo berhasil dijalankan. Sistem login peserta akan kita sambungkan pada tahap berikutnya.";
+}
+
+function checkAnswer() {
+
+  const selected = document.querySelector(
+    'input[name="answer"]:checked'
+  );
+
+  const result = document.getElementById("result");
+
+  if (!selected) {
+    result.style.display = "block";
+    result.style.background = "#fff3cd";
+    result.innerHTML = "Silakan pilih jawaban terlebih dahulu.";
+    return;
+  }
+
+  result.style.display = "block";
+
+  if (selected.value === "B") {
+    result.style.background = "#d1fae5";
+    result.innerHTML =
+      "<strong>✅ Jawaban benar!</strong><br>" +
+      "Electrocardiograph (ECG/EKG) digunakan untuk " +
+      "merekam aktivitas listrik jantung.";
+  } else {
+    result.style.background = "#fee2e2";
+    result.innerHTML =
+      "<strong>❌ Jawaban belum tepat.</strong><br>" +
+      "Jawaban yang benar adalah B. Electrocardiograph.<br>" +
+      "Alat ini merekam aktivitas listrik jantung.";
+  }
+}
+
+</script>
+
+</body>
+</html>
